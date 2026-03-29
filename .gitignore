@@ -1,0 +1,28 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Project-specific local environments
+AutoMasterPro/
+
+# Runtime logs and local app state
+Logs/
+
+# Generated or source media resources
+1_Raw_Input/
+2_Processing_Stems/
+3_Mixed_Unmastered/
+4_DistroKid_Ready/
+5_Lyrics_Subtitles/
+6_Stem_Archive/
+Queue_Work/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

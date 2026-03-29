@@ -1,0 +1,112 @@
+AutoMaster Pro - App Feature Summary
+====================================
+
+1) What this app is
+AutoMaster Pro is a local Windows desktop application for automated music post-production.
+It takes song files, processes them through an audio pipeline (stems, mix, master), and exports release-ready output.
+It is designed for batch workflow, fast iteration, and basic quality validation before distribution.
+
+2) Core processing pipeline
+The app processes each track in this sequence:
+
+- Input ingestion from raw folder or manual queue
+- Stem separation with Demucs (vocals, drums, bass, other)
+- Auto-mix using Pedalboard effects and stem summing
+- Auto-master using ffmpeg-normalize (streaming-style loudness/peak target)
+- Optional transcript asset generation (lyrics TXT + subtitles SRT)
+- Final export + processed tracking + archive/log updates
+
+3) Folder-based workflow
+The app organizes work into dedicated folders:
+
+- 1_Raw_Input: new source files
+- 2_Processing_Stems: Demucs outputs
+- 3_Mixed_Unmastered: intermediate mixed files
+- 4_DistroKid_Ready: final mastered outputs
+- 5_Lyrics_Subtitles: generated TXT and SRT files
+- 6_Stem_Archive: archived stem folders
+- Queue_Work: temporary copies for manual queue runs
+- Logs: application logs and processed index
+
+4) Processing features
+- Automatic file stability detection before processing starts
+- Duplicate prevention using output existence + processed index
+- Processed file recording in Logs/processed_tracks.json
+- Error handling with retries for rename/move operations
+- Error routing to input _ERROR folder when pipeline fails
+- GPU/CPU device auto-detection for Demucs
+- Same-interpreter Demucs launch for environment consistency
+
+5) GUI feature set
+Main GUI is built with Tkinter and includes:
+
+- Automation tab
+  - Directory quick-open panel
+  - Queue panel with per-file status and stage text
+  - Start/Stop monitoring controls
+  - Manual multi-file queue processing
+  - Real-time activity log panel
+  - Runtime status cards (monitor/activity/count/timing)
+  - Latest transcription info panel with open-file buttons
+
+- Compare and Visualizer tab
+  - Select original and processed files
+  - Auto-pairing logic by normalized track name
+  - A/B playback controls (play, pause/resume, stop)
+  - Playback backend fallback (pygame preferred, winsound fallback)
+  - Spectrum-style EQ bar visualizer
+  - Side-by-side metric delta summary
+
+- Quality Check tab
+  - Batch analyze selected mastered files
+  - Load all masters shortcut
+  - Table summary per file (status, LUFS, true peak, clipping, phase)
+  - PASS/WARN/FAIL counters
+  - Detailed checklist text report for selected row
+
+6) Quality analysis features
+Quality check logic includes:
+
+- Peak and RMS level calculations
+- Clipping detection by sample threshold
+- Stereo phase correlation check
+- Mono fold-down energy loss estimation
+- ffmpeg loudnorm probe for LUFS, true peak, loudness range, threshold
+- Issue classification into PASS/WARN/FAIL
+
+7) Transcription features
+Transcription module supports:
+
+- Backend priority: faster-whisper, then openai-whisper fallback
+- In-memory model caching to reduce repeated load cost
+- Segment normalization and filtering
+- TXT lyric export
+- SRT subtitle export with proper time formatting
+- Graceful skip behavior with dependency guidance if backend is missing
+
+8) Monitoring and queue behavior
+- Watchdog observer monitors 1_Raw_Input
+- Manual queue can process files from file picker
+- Queue and monitor processing now share a lock to avoid concurrent pipeline conflicts
+- Queue tracks status as pending, processing, completed, failed, or skipped
+
+9) Logging and traceability
+- GUI log viewer with color-coded severity
+- Persistent log file: Logs/automaster.log
+- Structured transcript log lines for UI parsing
+- Timing logs for stem, mix, master, and total duration
+
+10) Helper scripts and docs
+- run_gui.bat: one-click GUI launcher
+- create_desktop_shortcut.ps1: creates desktop shortcut
+- main.py: CLI watcher entry point
+- GUI_GUIDE.md and SETUP_COMPLETE.md: usage docs
+
+11) Current known gaps
+- README.md is currently empty
+- QUEUE_GUIDE.md is currently empty
+- Transcription requires extra dependencies not always installed by default
+
+12) Intended outcome
+The app reduces manual audio post-production steps and provides a practical end-to-end flow:
+raw track in, mastered track out, with optional lyrics/subtitles and built-in quality checks.
